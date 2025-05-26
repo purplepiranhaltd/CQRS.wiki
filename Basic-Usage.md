@@ -16,7 +16,10 @@ A command handler needs to be defined for each command. It's a matter of prefere
 ```
 public class TestAlarmCommandHandler : ICommandHandler<TestAlarmCommand>
 {
-    public async Task<Result> ExecuteAsync(TestAlarmCommand command, CancellationToken cancellationToken = default)
+    public async Task<Result> ExecuteAsync(
+        TestAlarmCommand command, 
+        CancellationToken cancellationToken = default
+    )
     {
         await SoundAlarmFor10Seconds();
         
@@ -29,7 +32,10 @@ public class TestAlarmCommandHandler : ICommandHandler<TestAlarmCommand>
 
 public class SoundAlarmCommandHandler : ICommandHandler<SoundAlarmCommand>
 {
-    public async Task<Result> ExecuteAsync(SoundAlarmCommand command, CancellationToken cancellationToken = default)
+    public async Task<Result> ExecuteAsync(
+        SoundAlarmCommand command, 
+        CancellationToken cancellationToken = default
+    )
     {
         await TurnOnAlarm(volume: command.Volume);
         
@@ -42,7 +48,10 @@ public class SoundAlarmCommandHandler : ICommandHandler<SoundAlarmCommand>
 
 public class RecordAlarmSoundedCommandHandler : ICommandHandler<RecordAlarmSoundedCommand, Guid>
 {
-    public async Task<Result<Guid>> ExecuteAsync(RecordAlarmSoundedCommand command, CancellationToken cancellationToken = default)
+    public async Task<Result<Guid>> ExecuteAsync(
+        RecordAlarmSoundedCommand command, 
+        CancellationToken cancellationToken = default
+    )
     {
         var alarmActivation = new AlarmActivation(DateTime.UtcNow)
 
