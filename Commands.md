@@ -1,5 +1,6 @@
 ![Logo](https://raw.githubusercontent.com/purplepiranhaltd/cqrs/refs/heads/main/assets/package-icon.jpg)
 
+## Defining a Command
 A command can be defined with or without parameters, and with or without a return type. Note, when using a return type it is common to use this only to return an identifier. E.g. when adding a record to a database returning the record id as a guid or int value.
 ```
 // Without parameters
@@ -10,6 +11,8 @@ public record SoundAlarmCommand(int Volume) : ICommand;
 
 // With return value
 public record RecordAlarmSoundedCommand() : ICommand<Guid>;
+
+## Handling a Command
 ```
 A command handler needs to be defined for each command. It's a matter of preference as to whether to include this in the same file as the command or in its own file.
 ```
@@ -61,3 +64,5 @@ public class RecordAlarmSoundedCommandHandler : ICommandHandler<RecordAlarmSound
     }
 }
 ```
+
+## Executing a Command
