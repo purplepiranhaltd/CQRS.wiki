@@ -66,3 +66,37 @@ public class RecordAlarmSoundedCommandHandler : ICommandHandler<RecordAlarmSound
 ```
 
 ## Executing a Command
+Commands are executed by a Command Executor.
+```
+public class AlarmController
+{
+    private readonly CommandExecutor _commandExecutor;
+    public AlarmController(
+        CommandExecutor commandExecutor
+    )
+    {
+        _commandExecutor = commandExecutor;
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> TestFireAlarm()
+    {
+        var testFireAlarmCommand = new TestFireAlarmCommand();
+        var testFireAlarmResult = await _commandExecutor.Execute(command);
+
+        if (testFireAlarmResult.IsFailure)
+            return RedirectToAction("FireAlarmNotWorking");
+
+        var recordActivationCommand = new RecordAlarmSoundedCommand();
+        var recordActivationResult = await _commandExecutor.Execute(command);
+
+        if (testFireAlarmResult.IsFailure)
+        {
+            // do some logging and return with an error message
+        }
+
+        // test successful - return all ok
+        return View("OK");
+    }
+}
+```
