@@ -7,3 +7,5 @@ This library currently supports .NET8 and .NET9. We aim to support .NET versions
 Starting with version 8 of this library the major version number will indicate the lowest .NET version supported by the library.
 
 This library has been used in our own work for the last two years and is actively maintained.
+
+This WIKI documents how to install and use the CQRS library.
