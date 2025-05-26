@@ -1,3 +1,5 @@
+![Logo](https://raw.githubusercontent.com/purplepiranhaltd/cqrs/refs/heads/main/assets/package-icon.jpg)
+
 The CQRS library is available as Nuget packages from <a href="https://www.nuget.org/packages?q=PurplePiranha.Cqrs" target="_blank">nuget.org</a>.
 
 The are three packages:
