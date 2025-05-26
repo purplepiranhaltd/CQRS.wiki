@@ -1,6 +1,5 @@
 ![Logo](https://raw.githubusercontent.com/purplepiranhaltd/cqrs/refs/heads/main/assets/package-icon.jpg)
 
-## Commands
 A command can be defined with or without parameters, and with or without a return type. Note, when using a return type it is common to use this only to return an identifier. E.g. when adding a record to a database returning the record id as a guid or int value.
 ```
 // Without parameters
