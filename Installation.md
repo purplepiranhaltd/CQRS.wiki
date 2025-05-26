@@ -8,7 +8,7 @@ PurplePiranha.Cqrs.Core
 PurplePiranha.Cqrs.Validation
 PurplePiranha.Cqrs.Permissions
 ```
-## PurplePiranha.Cqrs.Core
+## Core Module
 This package is the base library and the only package that you need to install in order to implement CQRS in your project. This also installs PurplePiranha.FluentResults as these are used in the return from a command or query.
 
 To register the required services with the DI container call the `AddCqrs()` extension method on your service collection.
@@ -17,7 +17,7 @@ services
    .AddCqrs();
 ```
 
-## PurplePiranha.Cqrs.Validation
+## Validation Module
 This package allows validation of the command or query inputs before the command is executed. It used the <a href="fluentvalidation.net" target="_blank">FluentValidation</a> library.
 
 To register the required services with the DI container call the `WithCqrsValidationModule()` extension method on your service collection after calling `AddCqrs()`.
@@ -27,7 +27,7 @@ services
    .WithCqrsValidationModule();
 ```
 
-## PurplePiranha.Cqrs.Permissions
+## Permissions Module
 This package allows the configuration of permissions for each command or query.
 
 To register the required services with the DI container call the `WithCqrsPermissionsModule()` extension method on your service collection after calling `AddCqrs()`.
