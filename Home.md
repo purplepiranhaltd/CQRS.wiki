@@ -8,4 +8,4 @@ Starting with version 8 of this library the major version number will indicate t
 
 This library has been used in our own work for the last two years and is actively maintained.
 
-This WIKI documents how to install and use the CQRS library.
+This wiki documents how to install and use the CQRS library.
